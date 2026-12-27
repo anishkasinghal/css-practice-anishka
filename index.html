@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>ANISHKA</h1>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi repellat dicta, quam architecto sapiente voluptas.</p>
+  </header>
+  <nav class="nav-bar">
+    <ul class="nav-links">
+      <li class="link-list"><a href="#about" class="links">About</a></li>
+      <li class="link-list"><a href="#skills" class="links">Skills</a></li>
+      <li class="link-list"><a href="#contacts" class="links">Contact</a></li>
+    </ul>
+  </nav>
+  <main class="body" id="about">
+    <h2>Lorem ipsum dolor sit amet consectetur adipisicing elit. Placeat eum atque est quod praesentium voluptate molestias, ipsum odit consequatur, recusandae sapiente eos neque eveniet impedit, perspiciatis nulla totam aut? Libero impedit, facere velit est rem aliquam fugit tempore molestiae id natus optio fugiat eius quam.</h2>
+    <img src="/hero_girl_open.png" alt="Digital AVATAR">
+  </main>
+  <section class="skills" id="skills">
+    <h3 class="skill-header">SKILLS</h3>
+    <ul class="skills">
+      <li class="skill-name">C Language</li>
+      <li class="skill-name">UI/UX Design</li>
+      <li class="skill-name">HTML Language</li>
+      <li class="skill-name">Swimming</li>
+    </ul>
+    <h3 class="goal-header">GOALS</h3>
+    <ol class="goals">
+      <li class="goal-name">Master Python</li>
+      <li class="goal-name">Read 2 Books</li>
+      <li class="goal-name">Get a decent SGPA</li>
+    </ol>
+  </section>
+  <section class="timetable">
+    <tr>
+      <tr>
+        <th>Day</th>
+        <th>Subject</th>
+        <th>Time</th>
+      </tr>
+      <tr>
+        <td>23 Nov 2026</td>
+        <td>PPS</td>
+        <td>2:00 PM</td>
+      </tr>
+      <tr>
+        <td>24 Nov 2026</td>
+        <td>TCE</td>
+        <td>4:00 PM</td>
+      </tr>
+      <tr>
+        <td>25 Nov 2026</td>
+        <td>BE</td>
+        <td>3:00 PM</td>
+      </tr>
+    </tr>
+  </section>
+  <footer class="footer" id="contacts">
+    <a href="https://github.com/anishkasinghal" target="_blank">GITHUB</a>
+    <form class="contact-form">
+    <!-- Name -->
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input 
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Enter your name"
+          required
+          minlength="3"
+          maxlength="50"
+        >
+      </div>
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email"
+          required
+        >
+      </div>
+      <!-- Dropdown -->
+      <div class="form-group">
+        <label for="reason">Reason for contacting</label>
+        <select id="reason" name="reason" required>
+          <option value="" disabled selected>Select a reason</option>
+          <option value="collaboration">Collaboration</option>
+          <option value="project">Project Enquiry</option>
+          <option value="freelance">Freelance Work</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <!-- Radio Buttons -->
+      <div class="form-group">
+        <p>Preferred Contact Method</p>
+        <label>
+          <input type="radio" name="contact-method" value="email" required>
+          Email
+        </label>
+        <label>
+          <input type="radio" name="contact-method" value="phone">
+          Phone
+        </label>
+      </div>
+      <!-- Message -->
+      <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea
+          id="message"
+          name="message"
+          placeholder="Tell me something..."
+          rows="5"
+          required
+          minlength="10"
+          maxlength="500"
+        ></textarea>
+      </div>
+      <button type="submit">Send Message</button>
+    </form>
+  </footer>
+</body>
+</html>

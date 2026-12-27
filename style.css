@@ -1,0 +1,885 @@
+/* ================================================
+  1. CSS RESET & UNIVERSAL SELECTORS
+================================================ */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  position: static;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-primary);
+  font-size: var(--font-md);
+  line-height: 1.6;
+}
+
+
+/* ================================================
+  2. CSS DESIGN SYSTEM & CUSTOM PROPERTIES
+================================================ */
+
+:root {
+  /* Colour palette */
+  --color-background: #292929;
+  --color-surface: #10102D;
+  --color-surface-light: #1C1C3D;
+  --color-text: #E8E8E8;
+  --color-text-muted: #C4C4C4;
+  --color-accent: #A9A9D0;
+  --color-border: #45455F;
+
+  /* Font family */
+  --font-primary: Arial, Helvetica, sans-serif;
+
+  /* Font sizes */
+  --font-xs: 0.8rem;
+  --font-sm: 0.9rem;
+  --font-md: 1rem;
+  --font-lg: 1.25rem;
+  --font-xl: 1.5rem;
+  --font-2xl: 2rem;
+  --font-3xl: 2.8rem;
+  --font-4xl: 4rem;
+
+  /* Spacing scale */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+
+  /* Border radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* Shadows */
+  --shadow-card: 0 4px 15px rgba(0, 0, 0, 0.18);
+  --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.3);
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+
+  /* Layout */
+  --container-width: 80rem;
+}
+
+
+/* ================================================
+  3. GENERAL TYPOGRAPHY & ELEMENT SELECTORS
+================================================ */
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 5vw, var(--font-4xl));
+  font-weight: 700;
+  letter-spacing: 0.15rem;
+}
+
+h2 {
+  font-size: var(--font-xl);
+  font-weight: 600;
+}
+
+h3 {
+  font-size: var(--font-xl);
+  font-weight: 600;
+}
+
+p {
+  color: var(--color-text-muted);
+  font-size: var(--font-md);
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+
+/* ================================================
+  4. HERO / HEADER SECTION
+================================================ */
+
+.header {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  gap: var(--spacing-xl);
+
+  width: min(100%, var(--container-width));
+  margin: 0 auto;
+
+  padding: var(--spacing-xl) var(--spacing-md) var(--spacing-3xl);
+
+  text-align: center;
+}
+
+.header h1 {
+  flex: 0 0 auto;
+}
+
+.header p {
+  width: min(100%, 55rem);
+  font-size: clamp(1rem, 2vw, var(--font-lg));
+  font-weight: 500;
+}
+
+
+/* ================================================
+  5. NAVIGATION BAR
+================================================ */
+
+.nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  width: min(100%, var(--container-width));
+  margin: 0 auto var(--spacing-2xl);
+
+  padding: var(--spacing-md);
+
+  background-color: var(--color-background);
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: var(--spacing-xl);
+
+  list-style: none;
+}
+
+.link-list {
+  flex: 0 1 auto;
+}
+
+.links {
+  display: block;
+  padding: var(--spacing-xs);
+
+  color: var(--color-text);
+  font-size: var(--font-lg);
+  font-weight: 600;
+
+  transition: color var(--transition-fast);
+}
+
+.links:hover {
+  color: var(--color-accent);
+}
+
+.links:active {
+  color: #FFFFFF;
+}
+
+.links:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.link-list:first-child {
+  border-bottom: 2px solid var(--color-accent);
+}
+
+.link-list:last-child {
+  margin-right: 0;
+}
+
+
+/* ================================================
+  6. ABOUT SECTION
+================================================ */
+
+#about {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(28rem, auto);
+
+  gap: var(--spacing-lg);
+  align-items: stretch;
+
+  width: min(100%, var(--container-width));
+
+  margin: 0 auto var(--spacing-3xl);
+
+  scroll-margin-top: 5rem;
+}
+
+.body {
+  position: relative;
+  min-width: 0;
+}
+
+/* About text panel */
+
+.body h2 {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  height: 100%;
+  min-height: 28rem;
+
+  padding: clamp(1.5rem, 3vw, 3rem);
+
+  background-color: var(--color-surface);
+  color: var(--color-text);
+
+  font-size: clamp(1.1rem, 1.8vw, var(--font-xl));
+  line-height: 1.6;
+
+  border: 1px solid var(--color-border);
+
+  box-shadow: var(--shadow-card);
+}
+
+/* About image panel */
+
+.about-image {
+  position: relative;
+  min-height: 28rem;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+
+  overflow: hidden;
+}
+
+/* Absolute positioning for image */
+
+.about-image img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+
+  padding: var(--spacing-lg);
+}
+
+
+/* ================================================
+  7. SKILLS & GOALS SECTION
+================================================ */
+
+.skills-section {
+  width: min(100%, var(--container-width));
+
+  margin: 0 auto var(--spacing-3xl);
+  padding: var(--spacing-2xl);
+
+  background-color: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+
+  scroll-margin-top: 5rem;
+}
+
+/* Section headings */
+
+.skill-header,
+.goal-header {
+  margin-bottom: var(--spacing-lg);
+  font-size: var(--font-2xl);
+}
+
+/* Pseudo-element: before */
+
+.skill-header::before {
+  content: "01 / ";
+  color: var(--color-accent);
+  font-size: var(--font-md);
+}
+
+/* Pseudo-element: after */
+
+.goal-header::after {
+  content: " —";
+  color: var(--color-accent);
+}
+
+/* Skills list using Grid */
+
+ul.skills {
+  display: grid;
+
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 220px), 1fr)
+  );
+
+  gap: var(--spacing-md);
+
+  margin-bottom: var(--spacing-2xl);
+
+  list-style: none;
+}
+
+/* Goals list using Flexbox */
+
+ol.goals {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+
+  gap: var(--spacing-md);
+
+  padding-left: var(--spacing-lg);
+}
+
+/* Grouped selectors */
+
+.skill-name,
+.goal-name {
+  min-width: 0;
+
+  padding: var(--spacing-md) var(--spacing-lg);
+
+  background-color: var(--color-surface-light);
+  color: var(--color-text);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+
+  box-shadow: var(--shadow-card);
+
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal),
+    background-color var(--transition-normal);
+}
+
+/* nth-child pseudo-class */
+
+.skill-name:nth-child(even) {
+  background-color: #252545;
+}
+
+/* Hover effect */
+
+.skill-name:hover,
+.goal-name:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+
+/* ================================================
+  8. TIMETABLE SECTION
+================================================ */
+
+.timetable {
+  width: min(100%, var(--container-width));
+
+  margin: 0 auto var(--spacing-3xl);
+  padding: var(--spacing-2xl);
+
+  background-color: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.timetable > h2 {
+  margin-bottom: var(--spacing-xl);
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.timetable table {
+  width: 100%;
+  min-width: 25rem;
+
+  border-collapse: collapse;
+}
+
+.timetable th,
+.timetable td {
+  padding: var(--spacing-md);
+
+  text-align: left;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.timetable th {
+  color: var(--color-accent);
+  font-size: var(--font-lg);
+  font-weight: 600;
+}
+
+.timetable td {
+  color: var(--color-text-muted);
+}
+
+.timetable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* ================================================
+  9. FOOTER & CONTACT SECTION
+================================================ */
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: min(100%, var(--container-width));
+
+  margin: 0 auto;
+  padding: var(--spacing-2xl);
+
+  background-color: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+
+  scroll-margin-top: 5rem;
+}
+
+/* GitHub link */
+
+.footer > a {
+  align-self: flex-start;
+
+  color: var(--color-accent);
+  font-size: var(--font-lg);
+  font-weight: 600;
+
+  transition: color var(--transition-fast);
+}
+
+.footer > a:hover {
+  color: #FFFFFF;
+}
+
+/* Contact form */
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 40rem;
+  margin: var(--spacing-2xl) auto 0;
+}
+
+/* Form groups */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-lg);
+}
+
+.contact-form label {
+  color: var(--color-text);
+  font-size: var(--font-md);
+  font-weight: 500;
+}
+
+/* Radio button layout */
+
+.radio-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-lg);
+}
+
+.radio-options label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.back-to-top {
+  position: fixed;
+  right: 2rem;
+  bottom: 2rem;
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.8rem 1.2rem;
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  letter-spacing: 0.04rem;
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+/* Hover effect */
+.back-to-top:hover {
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Click effect */
+.back-to-top:active {
+  transform: translateY(-1px);
+}
+
+
+/* ================================================
+  10. ATTRIBUTE SELECTORS & FORM CONTROLS
+================================================ */
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+
+  padding: var(--spacing-md);
+
+  background-color: var(--color-surface-light);
+  color: var(--color-text);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+
+  font-family: inherit;
+  font-size: var(--font-md);
+
+  transition: border-color var(--transition-fast);
+}
+
+/* Attribute selector */
+
+[required] {
+  border-color: var(--color-accent);
+}
+
+/* Placeholder pseudo-element */
+
+input::placeholder,
+textarea::placeholder {
+  color: #B0B0C0;
+}
+
+/* Radio inputs */
+
+input[type="radio"] {
+  width: auto;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+/* Textarea */
+
+textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+
+/* ================================================
+  11. BUTTONS & INTERACTION STATES
+================================================ */
+
+button {
+  align-self: flex-start;
+
+  padding: var(--spacing-md) var(--spacing-xl);
+
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+
+  font-family: inherit;
+  font-size: var(--font-md);
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+button:hover {
+  background-color: #D0D0E8;
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Keyboard focus */
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-accent);
+}
+
+
+/* ================================================
+  12. DESCENDANT & CHILD SELECTORS
+================================================ */
+
+/* Descendant selector */
+
+.contact-form input {
+  border-radius: var(--radius-sm);
+}
+
+/* Child selector */
+
+.nav-links > li {
+  display: block;
+}
+
+/* Grouped selectors */
+
+.skill-name,
+.goal-name {
+  line-height: 1.5;
+}
+
+
+/* ================================================
+  13. SPECIFICITY & CASCADE DEMONSTRATION
+================================================ */
+
+/* Element selector: 0-0-1 */
+
+li {
+  color: var(--color-text-muted);
+}
+
+/* Class selector: 0-1-0 */
+
+.skill-name {
+  color: var(--color-text);
+}
+
+/* ID selector: 1-0-0 */
+
+#skills {
+  color: #FFFFFF;
+}
+
+/*
+  Explanation:
+
+  1. .skill-name overrides li because a class
+    selector has higher specificity.
+
+  2. #skills sets the section's own text colour.
+    Child elements with their own colour declarations
+    retain those colours instead of inheriting it.
+
+  3. If two declarations have equal specificity,
+    the later declaration wins, provided other
+    cascade conditions are equal.
+
+  4. Properties such as font-family and line-height
+    can be inherited from parent elements.
+*/
+
+
+/* ================================================
+  14. FIXED POSITIONING
+================================================ */
+
+.back-to-top {
+  position: fixed;
+
+  right: var(--spacing-lg);
+  bottom: var(--spacing-lg);
+
+  z-index: 200;
+
+  padding: var(--spacing-md);
+
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+
+  border-radius: var(--radius-sm);
+
+  font-size: var(--font-sm);
+  font-weight: 600;
+
+  box-shadow: var(--shadow-card);
+
+  transition: background-color var(--transition-fast);
+}
+
+.back-to-top:hover {
+  background-color: #D0D0E8;
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+
+/* ================================================
+  15. RESPONSIVENESS
+================================================ */
+
+@media (max-width: 600px) {
+  body {
+    padding: var(--spacing-md);
+  }
+
+  /* Header */
+
+  .header {
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl) var(--spacing-xs);
+  }
+
+  .header h1 {
+    font-size: var(--font-3xl);
+  }
+
+  .header p {
+    font-size: var(--font-md);
+  }
+
+  /* Vertical navigation */
+
+  .nav-links {
+    flex-direction: column;
+    flex-wrap: nowrap;
+
+    gap: var(--spacing-sm);
+  }
+
+  .nav-bar {
+    padding: var(--spacing-sm);
+  }
+
+  .link-list {
+    width: 100%;
+    text-align: center;
+  }
+
+  .link-list:first-child {
+    border-bottom: none;
+  }
+
+  .links {
+    padding: var(--spacing-sm);
+  }
+
+  /* About section */
+
+  #about {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-md);
+  }
+
+  .body h2 {
+    padding: var(--spacing-lg);
+    font-size: var(--font-md);
+  }
+
+  .about-image {
+    min-height: 15rem;
+    max-height: 20rem;
+  }
+
+  /* Skills */
+
+  ul.skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Contact form */
+
+  .contact-form {
+    width: 100%;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .footer,
+  .timetable {
+    padding: var(--spacing-lg);
+  }
+
+  /* Back to top */
+  .back-to-top {
+    right: var(--spacing-sm);
+    bottom: var(--spacing-sm);
+  }
+}
